@@ -88,4 +88,9 @@ public function getBalanceAttribute(): ?float
     $balance = (float) $this->total_price - $this->paid_amount;
     return max(0, round($balance, 2));
 }
+
+public function feedback()
+{
+    return $this->hasOne(\App\Models\Feedback::class);
+}
 }

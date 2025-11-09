@@ -5,11 +5,16 @@
   <div class="d-flex align-items-center justify-content-between mb-4">
       <div>
           <h1 class="h3 mb-1">Front Desk</h1>
-          <div class="text-muted">Today: {{ $metrics['today'] }}</div>
+          <div class="text-muted">Today: {{ $metrics['today'] ?? now('Asia/Manila')->toFormattedDateString() }}</div>
       </div>
-      <a href="{{ route('admin.reservations.index') }}" class="btn btn-primary">
-          Manage Reservations
-      </a>
+      <div class="d-flex gap-2">
+          <a href="{{ route('admin.reservations.index') }}" class="btn btn-primary">
+              Manage Reservations
+          </a>
+          <a href="{{ route('reception.walkins.create') }}" class="btn btn-outline-primary">
+              Add Walk-in
+          </a>
+      </div>
   </div>
 
   {{-- KPI cards --}}
@@ -18,10 +23,10 @@
           <div class="card shadow-sm h-100">
               <div class="card-body">
                   <div class="text-muted small">Arrivals today</div>
-                  <div class="display-6 fw-bold">{{ $metrics['arrivals_today'] }}</div>
+                  <div class="display-6 fw-bold">{{ $metrics['arrivals_today'] ?? 0 }}</div>
                   <div class="small text-muted">
-                      Pending: {{ $metrics['pending_arrivals'] }} · Confirmed: {{ $metrics['confirmed_arrivals'] }}
-                      · Checked-in: {{ $metrics['checkedin_arrivals'] }}
+                      Pending: {{ $metrics['pending_arrivals'] ?? 0 }} · Confirmed: {{ $metrics['confirmed_arrivals'] ?? 0 }}
+                      · Checked-in: {{ $metrics['checkedin_arrivals'] ?? 0 }}
                   </div>
               </div>
           </div>
@@ -30,7 +35,7 @@
           <div class="card shadow-sm h-100">
               <div class="card-body">
                   <div class="text-muted small">Departures due</div>
-                  <div class="display-6 fw-bold">{{ $metrics['departures_today'] }}</div>
+                  <div class="display-6 fw-bold">{{ $metrics['departures_today'] ?? 0 }}</div>
                   <div class="small text-muted">Checked-in guests scheduled to leave today</div>
               </div>
           </div>
@@ -39,7 +44,7 @@
           <div class="card shadow-sm h-100">
               <div class="card-body">
                   <div class="text-muted small">In-house</div>
-                  <div class="display-6 fw-bold">{{ $metrics['in_house'] }}</div>
+                  <div class="display-6 fw-bold">{{ $metrics['in_house'] ?? 0 }}</div>
               </div>
           </div>
       </div>
@@ -47,7 +52,7 @@
           <div class="card shadow-sm h-100">
               <div class="card-body">
                   <div class="text-muted small">Occupancy</div>
-                  <div class="display-6 fw-bold">{{ $metrics['occupancy_rate'] }}%</div>
+                  <div class="display-6 fw-bold">{{ $metrics['occupancy_rate'] ?? 0 }}%</div>
               </div>
           </div>
       </div>
@@ -123,5 +128,6 @@
       <a href="{{ route('admin.reservations.index', ['status'=>'pending']) }}" class="btn btn-outline-secondary me-2">Pending</a>
       <a href="{{ route('admin.reservations.index', ['status'=>'confirmed']) }}" class="btn btn-outline-secondary me-2">Confirmed</a>
       <a href="{{ route('admin.reservations.index', ['status'=>'checked_in']) }}" class="btn btn-outline-secondary">In-house</a>
+      <a href="{{ route('reception.walkins.create') }}" class="btn btn-primary ms-2">Add Walk-in</a>
   </div>
 @endsection

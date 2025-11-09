@@ -86,4 +86,27 @@ class ReservationController extends Controller
         $reservation->update(['status' => 'cancelled']);
         return back()->with('success', 'Reservation cancelled.');
     }
+
+    public function housekeepingTasks()
+{
+    return $this->hasMany(\App\Models\HousekeepingTask::class);
+}
+
+protected static function booted()
+{
+    static::updated(function ($reservation) {
+        if ($reservation->isDirty('status') && $reservation->status === 'checked_out') {
+            \App\Models\HousekeepingTask::create([
+                'room_id'        => $reservation->room_id,
+                'reservation_id' => $reservation->id,
+                'type'           => 'cleaning',
+                'priority'       => 'normal',
+                'status'         => 'pending',
+                'scheduled_for'  => now('Asia/Manila'),
+                'title'          => 'Post-stay cleaning',
+                'notes'          => 'Auto-generated on checkout',
+            ]);
+        }
+    });
+}
 }
